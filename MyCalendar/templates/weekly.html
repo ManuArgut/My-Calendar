@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-3">
+            <button onclick="navigateWeek(-1)" class="btn btn-ghost p-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <h2 id="week-title" class="text-lg font-bold"></h2>
+            <button onclick="navigateWeek(1)" class="btn btn-ghost p-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button onclick="goToToday()" class="btn btn-ghost text-xs px-3 py-1 border border-border-light dark:border-border-dark">Today</button>
+        </div>
+        <button onclick="openEventModal()" class="btn btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            New Event
+        </button>
+    </div>
+
+    <!-- Day Headers -->
+    <div class="week-grid-header border-b border-border-light dark:border-border-dark mb-0">
+        <div></div>
+        <div id="day-headers" class="contents"></div>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="week-grid overflow-auto" id="calendar-grid">
+        <!-- Filled by JS -->
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/weekly.js"></script>
+{% endblock %}

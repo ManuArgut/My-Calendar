@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+            <h2 class="text-lg font-bold">Goals & Milestones</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400" id="goal-summary">Loading...</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <select id="filter-goal-status" class="form-input w-auto text-sm" onchange="loadGoals()">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+                <option value="paused">Paused</option>
+            </select>
+            <button onclick="openGoalModal()" class="btn btn-primary">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                New Goal
+            </button>
+        </div>
+    </div>
+
+    <!-- Goals Grid -->
+    <div id="goal-list" class="grid gap-4 md:grid-cols-2">
+        <!-- Filled by JS -->
+    </div>
+
+    <div id="goal-empty" class="hidden text-center py-16 text-slate-400">
+        <svg class="w-16 h-16 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <p class="font-medium">No goals yet</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/goals.js"></script>
+{% endblock %}
